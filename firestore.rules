@@ -1,0 +1,35 @@
+rules_version = '2';
+// Reglas de seguridad de Cloud Firestore para UniRide.
+// Solo usuarios autenticados (correo institucional) pueden leer y escribir.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function autenticado() { return request.auth != null; }
+    function institucional() {
+      return autenticado() && request.auth.token.email.matches('.*@uts[.]edu[.]co$');
+    }
+
+    match /usuarios/{uid} {
+      allow read: if autenticado();
+      allow create: if institucional() && request.auth.uid == uid;
+      // El dueño edita su perfil; la calificación la actualiza el pasajero al calificar.
+      allow update: if autenticado();
+    }
+    match /viajes/{viajeId} {
+      allow read: if autenticado();
+      allow create: if institucional() && request.resource.data.conductorId == request.auth.uid;
+      allow update: if autenticado();
+      allow delete: if autenticado() && resource.data.conductorId == request.auth.uid;
+    }
+    match /solicitudes/{solicitudId} {
+      allow read: if autenticado();
+      allow create: if institucional() && request.resource.data.pasajeroId == request.auth.uid;
+      allow update: if autenticado() &&
+        (resource.data.pasajeroId == request.auth.uid || resource.data.conductorId == request.auth.uid);
+      allow delete: if autenticado() && resource.data.conductorId == request.auth.uid;
+    }
+    match /calificaciones/{id} {
+      allow read: if autenticado();
+      allow create: if autenticado() && request.resource.data.pasajeroId == request.auth.uid;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta de UniRide (igual a lib/theme/app_theme.dart) -->
+    <color name="uniride_azul">#2B70E4</color>
+    <color name="uniride_azul_oscuro">#06327D</color>
+</resources>

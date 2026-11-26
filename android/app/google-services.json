@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "737809758545",
+    "project_id": "uniride-f3e49",
+    "storage_bucket": "uniride-f3e49.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:737809758545:android:9eee55e2ecee27dd60fb70",
+        "android_client_info": {
+          "package_name": "com.uniride"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDNHS2XZp_R92diVCyRxR7mcIN7GlVgq6A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
